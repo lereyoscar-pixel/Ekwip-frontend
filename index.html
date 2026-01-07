@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Ekwip - Commandes</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js pour les graphiques -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- PapaParse pour lire le CSV -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>📊 Dashboard Ekwip</h1>
+            <p class="subtitle">Analyse des commandes en temps réel</p>
+        </header>
+
+        <!-- Section Stats Rapides -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">💰</div>
+                <h3>Chiffre d'Affaires Total</h3>
+                <p class="stat-value" id="totalCA">-</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📦</div>
+                <h3>Nombre de Commandes</h3>
+                <p class="stat-value" id="totalCommandes">-</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">↩️</div>
+                <h3>Taux de Retour</h3>
+                <p class="stat-value" id="tauxRetour">-</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🏆</div>
+                <h3>Marketplace #1</h3>
+                <p class="stat-value" id="topMarketplace">-</p>
+            </div>
+        </div>
+
+        <!-- Filtres (pour plus tard) -->
+        <div class="filters-section">
+            <h2>🔍 Filtres</h2>
+            <div class="filters-grid">
+                <div class="filter-item">
+                    <label for="marketplaceFilter">Marketplace :</label>
+                    <select id="marketplaceFilter">
+                        <option value="all">Toutes</option>
+                    </select>
+                </div>
+                <div class="filter-item">
+                    <label for="monthFilter">Mois :</label>
+                    <select id="monthFilter">
+                        <option value="all">Tous</option>
+                    </select>
+                </div>
+                <div class="filter-item">
+                    <label for="retailerFilter">Retailer :</label>
+                    <select id="retailerFilter">
+                        <option value="all">Tous</option>
+                    </select>
+                </div>
+                <button id="resetFilters" class="btn-reset">🔄 Réinitialiser</button>
+            </div>
+        </div>
+
+        <!-- Section Graphiques -->
+        <div class="charts-section">
+            <!-- Graphique 1 : Évolution du CA par mois -->
+            <div class="chart-container">
+                <h2>📈 Évolution du Chiffre d'Affaires par Mois</h2>
+                <canvas id="caParMoisChart"></canvas>
+            </div>
+
+            <!-- Graphique 2 : Nombre de commandes par Marketplace -->
+            <div class="chart-container">
+                <h2>🏪 Répartition par Marketplace</h2>
+                <canvas id="marketplaceChart"></canvas>
+            </div>
+
+            <!-- Graphique 3 : Commandes vs Retours par mois -->
+            <div class="chart-container">
+                <h2>📊 Commandes vs Retours par Mois</h2>
+                <canvas id="commandesRetoursChart"></canvas>
+            </div>
+
+            <!-- Graphique 4 : Top 10 Marques -->
+            <div class="chart-container">
+                <h2>🏷️ Top 10 Marques</h2>
+                <canvas id="topBrandsChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>Dashboard Ekwip - Mise à jour automatique | Données chargées : <span id="dataLoaded">-</span></p>
+        </footer>
+    </div>
+
+    <!-- Script principal -->
+    <script src="script.js"></script>
+</body>
+</html>
